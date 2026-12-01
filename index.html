@@ -1,26 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Отсчет до Нового года</title>
-<style>
-  /* Фон страницы для примера. Виджет самодостаточный:
-     одинаково смотрится на светлом (#ececec) и темном (#0f1115) фоне */
-  body {
-    margin: 0;
-    padding: 40px 15px;
-    background: #ececec;
-    display: flex;
-    justify-content: center;
-  }
-</style>
-</head>
-<body>
-
-<!-- ═══════════ НАЧАЛО ВИДЖЕТА ═══════════
-     Этот блок (style + div + script) можно целиком
-     скопировать на любую страницу сайта -->
+<!-- ═══════════ НАЧАЛО ВИДЖЕТА ═══════════ -->
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap');
@@ -29,23 +7,36 @@
   position: relative;
   width: 100%;
   max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
   box-sizing: border-box;
-  background-color: #0b0d12;            /* подложка, пока картинка грузится */
+  
+  /* Фоновая картинка bg.png */
+  background-color: #0b0d12; /* фоновый цвет-заглушка, пока грузится файл */
+  background-image: url('bg.png');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
+  background-repeat: no-repeat;
+  
   border-radius: 4px;
   border: 1px solid #1a1612;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
 }
 
+/* Слой затемнения поверх bg.png и двойная золотая рамка */
 .ny-countdown__overlay {
   position: relative;
   z-index: 2;
   padding: 18px 20px 16px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(8,10,14,0.5) 0%, rgba(5,7,10,0.82) 100%);
+  box-sizing: border-box;
+  
+  /* Затемняющий градиент: если картинка bg.png уже темная сама по себе, 
+     можно уменьшить числа (например, до 0.35 и 0.6) */
+  background: linear-gradient(180deg, rgba(8, 10, 14, 0.52) 0%, rgba(5, 7, 10, 0.78) 100%);
+  
   border: 1px solid #785a2b;
   outline: 1px solid #caa156;
   outline-offset: -6px;
@@ -57,7 +48,7 @@
   letter-spacing: 4px;
   text-transform: uppercase;
   color: #dfb76c;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 14px rgba(223,183,108,0.3);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 14px rgba(223, 183, 108, 0.35);
   margin-bottom: 12px;
   line-height: 1.25;
 }
@@ -70,14 +61,17 @@
   margin: 0 auto;
 }
 
-.ny-countdown__unit { flex: 1; min-width: 0; }
+.ny-countdown__unit {
+  flex: 1;
+  min-width: 0;
+}
 
 .ny-countdown__value {
   font-size: 34px;
   font-weight: 700;
   color: #e5be70;
   line-height: 1;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
 .ny-countdown__label {
@@ -87,7 +81,7 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #caa156;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 .ny-countdown__sep {
@@ -95,30 +89,48 @@
   width: 1px;
   margin: 0 6px;
   background: linear-gradient(180deg,
-    rgba(202,161,86,0) 0%,
-    rgba(202,161,86,0.75) 50%,
-    rgba(202,161,86,0) 100%);
+    rgba(202, 161, 86, 0) 0%,
+    rgba(202, 161, 86, 0.75) 50%,
+    rgba(202, 161, 86, 0) 100%);
 }
+
+/* ── Поздравление при наступлении даты ── */
+.ny-countdown__congrats {
+  display: none;
+  padding: 10px 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #f3d48d;
+  animation: ny-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes ny-glow {
+  0%, 100% { text-shadow: 0 2px 5px rgba(0,0,0,0.9), 0 0 12px rgba(223,183,108,0.3); }
+  50%      { text-shadow: 0 2px 5px rgba(0,0,0,0.9), 0 0 24px rgba(245,210,135,0.75); }
+}
+
+/* Состояние после завершения */
+.ny-countdown--done .ny-countdown__title    { display: none; }
+.ny-countdown--done .ny-countdown__timer    { display: none; }
+.ny-countdown--done .ny-countdown__congrats { display: block; }
 
 /* Адаптация под смартфоны */
 @media (max-width: 520px) {
-  .ny-countdown__overlay { padding: 12px 10px 11px; outline-offset: -4px; }
-  .ny-countdown__title   { font-size: 14px; letter-spacing: 2px; margin-bottom: 8px; }
-  .ny-countdown__value   { font-size: 22px; }
-  .ny-countdown__label   { font-size: 8.5px; letter-spacing: 1px; margin-top: 4px; }
-  .ny-countdown__sep     { margin: 0 3px; }
+  .ny-countdown__overlay  { padding: 12px 10px 11px; outline-offset: -4px; }
+  .ny-countdown__title    { font-size: 14px; letter-spacing: 2px; margin-bottom: 8px; }
+  .ny-countdown__value    { font-size: 22px; }
+  .ny-countdown__label    { font-size: 8.5px; letter-spacing: 1px; margin-top: 4px; }
+  .ny-countdown__sep      { margin: 0 3px; }
+  .ny-countdown__congrats { font-size: 18px; letter-spacing: 2px; padding: 6px 0; }
 }
 </style>
 
-<!-- ─── ТОЧКА НАСТРОЙКИ 1: дата события (атрибут data-date)
-     ─── ТОЧКА НАСТРОЙКИ 2: картинка фона (url в style) -->
-<div class="ny-countdown"
-     data-date="2027-01-01 00:00:00"
-     style="background-image:url('https://picsum.photos/seed/winter/1200/400');">
-
+<!-- Блок виджета (дату при необходимости поменяйте в data-date) -->
+<div class="ny-countdown" data-date="2027-01-01 00:00:00">
   <div class="ny-countdown__overlay">
-
-    <!-- ─── ТОЧКА НАСТРОЙКИ 3: заголовок события -->
+    
     <div class="ny-countdown__title">До Нового года</div>
 
     <div class="ny-countdown__timer">
@@ -143,6 +155,8 @@
       </div>
     </div>
 
+    <div class="ny-countdown__congrats">С Новым Годом!</div>
+
   </div>
 </div>
 
@@ -150,7 +164,6 @@
 (function () {
   var widgets = document.querySelectorAll('.ny-countdown');
 
-  /* Правильные русские окончания: 1 день, 2 дня, 5 дней */
   function plural(n, forms) {
     var m100 = Math.abs(n) % 100, m10 = m100 % 10;
     if (m100 > 10 && m100 < 20) return forms[2];
@@ -165,7 +178,6 @@
     if (w.getAttribute('data-init')) return;
     w.setAttribute('data-init', '1');
 
-    /* Слэши вместо дефисов — иначе дату не поймет Safari (iPhone/iPad) */
     var target = new Date(String(w.getAttribute('data-date'))
       .trim().replace(/-/g, '/')).getTime();
     if (isNaN(target)) return;
@@ -182,10 +194,8 @@
     function update() {
       var diff = target - Date.now();
 
-      if (diff <= 0) {                 /* событие наступило */
-        ['days', 'hours', 'minutes', 'seconds'].forEach(function (key) {
-          if (values[key]) values[key].textContent = '00';
-        });
+      if (diff <= 0) {
+        w.classList.add('ny-countdown--done');
         clearInterval(timerId);
         return;
       }
@@ -213,6 +223,3 @@
 </script>
 
 <!-- ═══════════ КОНЕЦ ВИДЖЕТА ═══════════ -->
-
-</body>
-</html>
